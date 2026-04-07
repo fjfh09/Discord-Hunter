@@ -1,10 +1,11 @@
-const { SlashCommandBuilder } = require('@discordjs/builders');
-const { PermissionsBitField } = require('discord.js');
-const Discord = require("discord.js")
-const sqlite3 = require('sqlite3').verbose();
+import { SlashCommandBuilder } from '@discordjs/builders';
+import { PermissionsBitField } from 'discord.js';
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
     .setName("cambiar_noticia")
     .setDescription("secretito")

@@ -1,13 +1,14 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
 
-const nombres_armas_dh = require("../../archivos/Documentos/Discord Hunter/armas/armas.json")
+import nombres_armas_dh from '../../archivos/Documentos/Discord Hunter/armas/armas.json' with { type: 'json' };
 
-let { servidor_soporte, dh_plus, estado_supervivencia } = require("../../Id,typ.json")
+import { servidor_soporte, dh_plus } from '../../config.js'; import state from '../../state.js';
 
-module.exports = {
+export default {
     name: "+dh.sup",
     alias: ["+dh.sup"],
 
@@ -17,7 +18,7 @@ module.exports = {
             if(err) return console.log(err.message + ` ${message.content} ERROR #1 entrando en supervivencia de DH`)
             if(!filas) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:m: **NO TIENES NINGUNA CUENTA CREADA.**\nSi quieres empezar tu aventura, el comando es: **!dh.crear**`).setColor(0x9262FF)]})
         
-            if(!estado_supervivencia[message.guild.id] || estado_supervivencia[message.guild.id]===0) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":confused: El modo **Supervivencia** no está activo.\n\nPara activarlo, teclea: *`!dh.supervivencia`*").setColor(0x9262FF)]})
+            if(!state.estado_supervivencia[message.guild.id] || state.estado_supervivencia[message.guild.id]===0) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":confused: El modo **Supervivencia** no está activo.\n\nPara activarlo, teclea: *`!dh.supervivencia`*").setColor(0x9262FF)]})
             if(filas.estado_supervivencia===1) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":sunglasses: Ya estás participando en un modo **Supervivencia**.\n\nCuando acabes, podrás apuntarte a otra.").setColor(0x9262FF)]})
             if(filas.vida<=0) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:head_bandage: **No tienes salud. Cúrate en la tienda**`).setColor(0x9262FF)]})
         

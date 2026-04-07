@@ -1,36 +1,37 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-const monstruos_nivel_1 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_1.json")
-const monstruos_nivel_2 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_2.json")
-const monstruos_nivel_3 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_3.json")
-const monstruos_nivel_4 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_4.json")
-const monstruos_nivel_5 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_5.json")
-const monstruos_nivel_6 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_6.json")
-const monstruos_nivel_7 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_7.json")
-const monstruos_nivel_8 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_8.json")
-const monstruos_nivel_9 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_9.json")
-const monstruos_nivel_10 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_10.json")
+import monstruos_nivel_1 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_1.json' with { type: 'json' };
+import monstruos_nivel_2 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_2.json' with { type: 'json' };
+import monstruos_nivel_3 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_3.json' with { type: 'json' };
+import monstruos_nivel_4 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_4.json' with { type: 'json' };
+import monstruos_nivel_5 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_5.json' with { type: 'json' };
+import monstruos_nivel_6 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_6.json' with { type: 'json' };
+import monstruos_nivel_7 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_7.json' with { type: 'json' };
+import monstruos_nivel_8 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_8.json' with { type: 'json' };
+import monstruos_nivel_9 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_9.json' with { type: 'json' };
+import monstruos_nivel_10 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_10.json' with { type: 'json' };
 
-const imagenes_nivel_1 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_1.json")
-const imagenes_nivel_2 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_2.json")
-const imagenes_nivel_3 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_3.json")
-const imagenes_nivel_4 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_4.json")
-const imagenes_nivel_5 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_5.json")
-const imagenes_nivel_6 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_6.json")
-const imagenes_nivel_7 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_7.json")
-const imagenes_nivel_8 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_8.json")
-const imagenes_nivel_9 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_9.json")
-const imagenes_nivel_10 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_10.json")
+import imagenes_nivel_1 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_1.json' with { type: 'json' };
+import imagenes_nivel_2 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_2.json' with { type: 'json' };
+import imagenes_nivel_3 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_3.json' with { type: 'json' };
+import imagenes_nivel_4 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_4.json' with { type: 'json' };
+import imagenes_nivel_5 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_5.json' with { type: 'json' };
+import imagenes_nivel_6 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_6.json' with { type: 'json' };
+import imagenes_nivel_7 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_7.json' with { type: 'json' };
+import imagenes_nivel_8 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_8.json' with { type: 'json' };
+import imagenes_nivel_9 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_9.json' with { type: 'json' };
+import imagenes_nivel_10 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_10.json' with { type: 'json' };
 
-const regiones_niveles_dh = require("../../archivos/Documentos/Discord Hunter/regiones/niveles1-10.json")
+import regiones_niveles_dh from '../../archivos/Documentos/Discord Hunter/regiones/niveles1-10.json' with { type: 'json' };
 
 let stop_farmear = new Set();
 
-let { servidor_soporte, dh_plus } = require("../../Id,typ.json")
+import { servidor_soporte, dh_plus } from '../../config.js';
 
-module.exports = {
+export default {
     name: "dh.explorar",
     alias: ["dh.explorar"],
 

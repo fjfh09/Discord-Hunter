@@ -1,10 +1,11 @@
-const { SlashCommandBuilder } = require('@discordjs/builders');
-const Discord = require("discord.js")
-const { PermissionsBitField, ChannelType, WebhookClient, ButtonStyle } = require('discord.js');
-const sqlite3 = require('sqlite3').verbose();
+import { SlashCommandBuilder } from '@discordjs/builders';
+import Discord from 'discord.js';
+import { PermissionsBitField, ChannelType, WebhookClient, ButtonStyle } from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_extra = new sqlite3.Database("./memoria/db_extra.sqlite");
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
         .setName("logs")
         .setDescription("Creo un canal de logs en tu servidor")

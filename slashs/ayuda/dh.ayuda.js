@@ -1,12 +1,13 @@
-const { SlashCommandBuilder } = require("@discordjs/builders")
-const sharp = require('sharp');
-const wait = require('node:timers/promises').setTimeout;
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import { SlashCommandBuilder } from '@discordjs/builders';
+import sharp from 'sharp';
+import { setTimeout as wait } from 'node:timers/promises';
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
-const { ButtonStyle } = require('discord.js');
+import { ButtonStyle } from 'discord.js';
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
     .setName("dh_ayuda")
     .setDescription("Mi comando de ayuda"),
@@ -30,8 +31,8 @@ module.exports = {
                         '!dh.tienda     ➢ Visita la tienda\n' +
                         '!dh.armero     ➢ Visita al armero\n' +
                         '!dh.mezclar    ➢ Usa la Mesa de Mezclas\n' +
-                        '!ping          ➢ Te doy mi ping\n' +
-                        '!bot           ➢ Mi información\n' +
+                        '!dh.ping          ➢ Te doy mi ping\n' +
+                        '!dh.bot           ➢ Mi información\n' +
                         '/logs          ➢ Activa el Registro de Auditoria\n' +
                         '```')
                     .setThumbnail(`https://cdn.discordapp.com/attachments/523268901719769088/684702708304969744/logo_bueno_bueno_dh.png`)
@@ -68,8 +69,8 @@ module.exports = {
                         '!dh.tienda     ➢ Visita la tienda\n' +
                         '!dh.armero     ➢ Visita al armero\n' +
                         '!dh.mezclar    ➢ Usa la Mesa de Mezclas\n' +
-                        '!ping          ➢ Te doy mi ping\n' +
-                        '!bot           ➢ Mi información\n' +
+                        '!dh.ping          ➢ Te doy mi ping\n' +
+                        '!dh.bot           ➢ Mi información\n' +
                         '/logs          ➢ Activa el Registro de Auditoria\n' +
                         '```\n' +
                         `Obtendreis doble de experiencia si jugais en el servidor soporte. ||  Invitacion: **[Click Aquí](https://discord.gg/JxaW7wn)**`)

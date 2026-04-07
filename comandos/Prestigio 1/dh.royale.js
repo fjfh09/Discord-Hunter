@@ -1,17 +1,18 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-const frases_ataque_dh = require("../../archivos/Documentos/Discord Hunter/battleroyale/ataque.json")
-const frases_muerte_dh = require("../../archivos/Documentos/Discord Hunter/battleroyale/muerte.json")
-const frases_botiquin_dh = require("../../archivos/Documentos/Discord Hunter/battleroyale/botiquin.json")
-const frases_armas_dh = require("../../archivos/Documentos/Discord Hunter/battleroyale/armas.json")
+import frases_ataque_dh from '../../archivos/Documentos/Discord Hunter/battleroyale/ataque.json' with { type: 'json' };
+import frases_muerte_dh from '../../archivos/Documentos/Discord Hunter/battleroyale/muerte.json' with { type: 'json' };
+import frases_botiquin_dh from '../../archivos/Documentos/Discord Hunter/battleroyale/botiquin.json' with { type: 'json' };
+import frases_armas_dh from '../../archivos/Documentos/Discord Hunter/battleroyale/armas.json' with { type: 'json' };
 
-const nombres_armas_dh = require("../../archivos/Documentos/Discord Hunter/armas/armas.json")
+import nombres_armas_dh from '../../archivos/Documentos/Discord Hunter/armas/armas.json' with { type: 'json' };
 
-let { servidor_soporte, dh_plus, estado_server_royale, estado_royale } = require("../../Id,typ.json")
+import { servidor_soporte, dh_plus } from '../../config.js'; import state from '../../state.js';
 
-module.exports = {
+export default {
     name: "dh.royale",
     alias: ["dh.royale"],
 
@@ -21,9 +22,9 @@ module.exports = {
         db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${message.author.id}'`, async (err, filas) => {
             if(err) return console.log(err.message + ` ${message.content} ERROR #1 battleroyale de DH`)
             if(!filas) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:m: **NO TIENES NINGUNA CUENTA CREADA.**\nSi quieres empezar tu aventura, el comando es: **!dh.crear**`).setColor(0x9262FF)]})
-            if(estado_server_royale[message.guild.id]===1 || estado_server_royale[message.guild.id]===2) return message.channel.send(`:name_badge: **${message.author}, DISCORD HUNTER ROYALE YA ESTÁ ACTIVO EN EL SERVIDOR.**\n\nPrueba a unirte usando`+"*`!+dh.royale`*")
+            if(state.estado_server_royale[message.guild.id]===1 || state.estado_server_royale[message.guild.id]===2) return message.channel.send(`:name_badge: **${message.author}, DISCORD HUNTER ROYALE YA ESTÁ ACTIVO EN EL SERVIDOR.**\n\nPrueba a unirte usando`+"*`!+dh.royale`*")
             if(filas.estado_royale === 1) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:name_badge: ${message.author}, ya estás en un Discord Hunter Royale.\n\nCuando acabes, podrás participar en otro.`).setColor(0x9262FF)]})
-            estado_server_royale[message.guild.id] = 1;
+            state.estado_server_royale[message.guild.id] = 1;
         
             let bonificacion;
             if(message.guild.id!=servidor_soporte) bonificacion = 1;
@@ -40,16 +41,16 @@ module.exports = {
               if(err) return console.log(err.message + ` ${message.content} ERROR #2 battleroyale de DH`)
               db_discordhunter.run(`UPDATE usuarios SET estado_royale = 1 WHERE id = '${message.author.id}'`, async function(err) {
                 if(err) return console.log(err.message + ` ${message.content} ERROR #3 battleroyale de DH`)
-                embed_royale = await message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:fire: **DISCORD HUNTER ROYALE** :fire:\n\n Modo Battle Royale activado. El funcionamiento es el siguiente:\n\n- Participantes: mínimo 10 jugadores, y máximo 24 jugadores\n- Todos comienzan con 10.000 de vida y ningun arma\n- Las distintas novedades y acciones se mostrarán en el mismo mensaje (Panel de Espectadores)\n- Solo habrá un ganador, ¿quién será?\n\n:warning: Teneis 2 minutos para entrar en la partida usando **!+dh.royale**\n\n **MUCHA SUERTE, Y QUE LA FUERZA OS ACOMPAÑE :raised_hand:**`).setColor(0x9262FF)]})
-                estado_server_royale[message.guild.id] = 1;
-              });
+              })
+              embed_royale = await message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:fire: **DISCORD HUNTER ROYALE** :fire:\n\n Modo Battle Royale activado. El funcionamiento es el siguiente:\n\n- Participantes: mínimo 10 jugadores, y máximo 24 jugadores\n- Todos comienzan con 10.000 de vida y ningun arma\n- Las distintas novedades y acciones se mostrarán en el mismo mensaje (Panel de Espectadores)\n- Solo habrá un ganador, ¿quién será?\n\n:warning: Teneis 2 minutos para entrar en la partida usando **!+dh.royale**\n\n **MUCHA SUERTE, Y QUE LA FUERZA OS ACOMPAÑE :raised_hand:**`).setColor(0x9262FF)]})
+              state.estado_server_royale[message.guild.id] = 1;
             })
         
             setTimeout(async function() {
               db_discordhunter.get(`SELECT * FROM battleroyale WHERE id = '${message.guild.id}'`, async (err, filas2) => {
                 if(err) return console.log(err.message + ` ${message.content} ERROR #4 battleroyale de DH`)
                 if(filas2.contador<10){
-                  estado_server_royale[message.guild.id] = null;
+                  state.estado_server_royale[message.guild.id] = null;
                   for(var i=0 ; i<filas2.contador ; i++) await cancelar_royale(filas2[`usuario_${i+1}`]);
                   db_discordhunter.run(`DELETE FROM battleroyale WHERE id = '${message.guild.id}'`, function(err) {
                     if(err) return console.log(err.message + ` ${message.content} ERROR #803`)
@@ -57,7 +58,7 @@ module.exports = {
                   return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:x: **Discord Hunter Royale ha sido cancelado por falta de jugadores** :x:`).setColor(0x9262FF)]})
                 }
                 else{
-                  estado_server_royale[message.guild.id] = 2;
+                  state.estado_server_royale[message.guild.id] = 2;
                   for(var i=1 ; i<=24 ; i++){
                     if(filas2[`usuario_${i}`]){
                       usuarios_royale[i-1] = `${filas2[`usuario_${i}`]}`;
@@ -273,10 +274,10 @@ module.exports = {
                         vida_royale_usuario[victima_royale-1] = 0;
                         frase_lobby = `<@${usuarios_royale[atacante_royale-1]}> ${frases_muerte_dh[ayuda_royale]} <@${usuarios_royale[victima_royale-1]}>.`;
                         vivencia_royale[victima_royale-1] = `:boom:`;
-                        estado_royale[usuarios_royale[victima_royale-1]] = null;
+                        state.estado_royale[usuarios_royale[victima_royale-1]] = null;
                         contador_royale = contador_royale-1;
                         db_discordhunter.run(`UPDATE usuarios SET estado_royale = 0 WHERE id = '${usuarios_royale[victima_royale-1]}'`, async function(err) {
-                          if(err) return console.log(err.message + ` ${message.content} ERROR #-210`)
+                          if(err) return console.log(err.message + ` ERROR #2 battleroyale de DH muertes`)
                         })
                         if(contador_royale===1){
                           clearInterval(fases_partida);
@@ -416,13 +417,13 @@ module.exports = {
                             )
                             .setColor(0xc8ff3d);
                             embed_royale.edit({ embeds: [edicion_royale]});
-                            estado_royale[usuarios_royale[atacante_royale-1]] = null;
-                            estado_server_royale[message.guild.id] = null;
+                            state.estado_royale[usuarios_royale[atacante_royale-1]] = null;
+                            state.estado_server_royale[message.guild.id] = null;
         
                             db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${usuarios_royale[atacante_royale-1]}'`, async (err, filas3) => {
                               if(err) return console.log(err.message + ` ${message.content} ERROR #510`)
                               db_discordhunter.run(`UPDATE usuarios SET coins = ${filas3.coins+(100000*filas2.contador*bonificacion)}, xp = ${filas3.xp+(100000*filas2.contador*bonificacion)}, estado_royale = 0 WHERE id = '${usuarios_royale[atacante_royale-1]}'`, function(err) {
-                                if(err) return console.log(err.message + ` ${message.content} ERROR #511`)
+                                if(err) return console.log(err.message + ` ERROR #3 battleroyale de DH finalizacion`)
                                 if(usuarios_royale[atacante_royale-1]===filas2.usuario_1 && filas3.lanza===":x:"){
                                   db_discordhunter.run(`UPDATE usuarios SET lanza = ':white_check_mark:' WHERE id = '${message.author.id}'`, async function(err) {
                                     if(err) return console.log(err.message + ` ${message.content} ERROR #2 de incursiones de 1 de DH`)

@@ -1,8 +1,9 @@
-const { WebhookClient, EmbedBuilder } = require('discord.js');
-const sqlite3 = require('sqlite3').verbose();
+import { WebhookClient, EmbedBuilder } from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_extra = new sqlite3.Database("./memoria/db_extra.sqlite");
 
-module.exports = {
+export default {
     name: 'messageUpdate',
     async execute(client, oldMessage, newMessage) {
         if (!oldMessage || !newMessage || !oldMessage.author || !newMessage.author) return;

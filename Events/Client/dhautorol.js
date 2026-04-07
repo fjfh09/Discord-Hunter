@@ -1,6 +1,6 @@
-const Discord = require('discord.js');
+import Discord from 'discord.js';
 
-module.exports = {
+export default {
   name: "interactionCreate",
   once: false,
   async execute(client, interaction) {

@@ -1,5 +1,6 @@
-node_modules/
-config.js
+node_modules
+.env
 Id,typ.json
-encender_bot.txt
-memoria/
+memoria/*.sqlite
+npm-debug.log
+.DS_Store

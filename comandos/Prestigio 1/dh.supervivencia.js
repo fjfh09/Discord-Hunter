@@ -1,12 +1,13 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-const nombres_armas_dh = require("../../archivos/Documentos/Discord Hunter/armas/armas.json")
+import nombres_armas_dh from '../../archivos/Documentos/Discord Hunter/armas/armas.json' with { type: 'json' };
 
-let { servidor_soporte, dh_plus, estado_supervivencia, ronda_supervivencia } = require("../../Id,typ.json")
+import { servidor_soporte, dh_plus } from '../../config.js'; import state from '../../state.js';
 
-module.exports = {
+export default {
     name: "dh.supervivencia",
     alias: ["dh.supervivencia"],
 
@@ -16,7 +17,7 @@ module.exports = {
             if(err) return console.log(err.message + ` ${message.content} ERROR #1 supervivencia de DH`)
             if(!filas) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:m: **NO TIENES NINGUNA CUENTA CREADA.**\nSi quieres empezar tu aventura, el comando es: **!dh.crear**`).setColor(0x9262FF)]})
         
-            if(estado_supervivencia[message.guild.id] === 1) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":confused: El modo **SUPERVIVENCIA** ya está activo.\n\nPara entrar a la partida, teclea: *`!+dh.sup`*").setColor(0x9262FF)]})
+            if(state.estado_supervivencia[message.guild.id] === 1) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":confused: El modo **SUPERVIVENCIA** ya está activo.\n\nPara entrar a la partida, teclea: *`!+dh.sup`*").setColor(0x9262FF)]})
             if(filas.estado_supervivencia===1) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(":sunglasses: Ya estás participando en un modo **SUPERVIVENCIA**.\n\nCuando acabes, podrás apuntarte a otra").setColor(0x9262FF)]})
             if(filas.vida<=0) return message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:head_bandage: **No tienes salud**\n\nCúrate en la tienda`).setColor(0x9262FF)]})
         
@@ -64,8 +65,8 @@ module.exports = {
         
             db_discordhunter.run(`INSERT INTO supervivencia(id, vida, escudo, daño, usuario_1) VALUES('${message.guild.id}', ${filas.vida}, ${escudo}, ${golpe}, '${message.author.id}')`, async function(err) {
               if(err) return console.log(err.message + ` ${message.content} ERROR #2 supervivencia de DH`)
-              estado_supervivencia[message.guild.id] = 1;
-              ronda_supervivencia[message.guild.id] = 1;
+              state.estado_supervivencia[message.guild.id] = 1;
+              state.ronda_supervivencia[message.guild.id] = 1;
               message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:chains: **MODO SUPERVIVENCIA INICIADO** :chains:\n\n- La recuperacion de vida está desactivada\n- La recuperacion de escudo está desactivada\n- El cambio de arma está desactivado\n\n**(Cualquier cambio de estos realizados a lo largo del modo supervivencia, no se reflejarán en la partida)**\n\n Todo aquel que quiera unirse, deberá teclear: **!+dh.sup**\n\n Empezamos en 15 segundos...`).setColor(0x9262FF)]})
         
               db_discordhunter.run(`UPDATE usuarios SET estado_supervivencia = 1 WHERE id = '${message.author.id}'`, function(err) {
@@ -98,16 +99,16 @@ module.exports = {
                   let vidaaliado = filas2.vida;
                   let escudoaliado = filas2.escudo;
                   // ----------------------------------------------------------------------------------------------
-                  if(ronda_supervivencia[message.guild.id]>=1) vidaenemigo = vidaenemigo+500, golpeenemigo = golpeenemigo+100, villano1++;
-                  if(ronda_supervivencia[message.guild.id]>=3) vidaenemigo = vidaenemigo+800, golpeenemigo = golpeenemigo+200, villano2++;
-                  if(ronda_supervivencia[message.guild.id]>=6) vidaenemigo = vidaenemigo+1200, golpeenemigo = golpeenemigo+320, villano3++;
-                  if(ronda_supervivencia[message.guild.id]>=9) vidaenemigo = vidaenemigo+1700, golpeenemigo = golpeenemigo+580, villano4++;
-                  if(ronda_supervivencia[message.guild.id]>=12) vidaenemigo = vidaenemigo+2300, golpeenemigo = golpeenemigo+850, villano5++;
-                  if(ronda_supervivencia[message.guild.id]>=15) vidaenemigo = vidaenemigo+3000, golpeenemigo = golpeenemigo+1300, villano6++;
-                  if(ronda_supervivencia[message.guild.id]>=18) vidaenemigo = vidaenemigo+6000, golpeenemigo = golpeenemigo+1800, villano7++;
-                  if(ronda_supervivencia[message.guild.id]>=21) vidaenemigo = vidaenemigo+10000, golpeenemigo = golpeenemigo+2000, villano8++;
-                  if(ronda_supervivencia[message.guild.id]>=24) vidaenemigo = vidaenemigo+15000, golpeenemigo = golpeenemigo+2800, villano9++;
-                  if(ronda_supervivencia[message.guild.id]>=27) vidaenemigo = vidaenemigo+30000, golpeenemigo = golpeenemigo+4000, villano10++;
+                  if(state.ronda_supervivencia[message.guild.id]>=1) vidaenemigo = vidaenemigo+500, golpeenemigo = golpeenemigo+100, villano1++;
+                  if(state.ronda_supervivencia[message.guild.id]>=3) vidaenemigo = vidaenemigo+800, golpeenemigo = golpeenemigo+200, villano2++;
+                  if(state.ronda_supervivencia[message.guild.id]>=6) vidaenemigo = vidaenemigo+1200, golpeenemigo = golpeenemigo+320, villano3++;
+                  if(state.ronda_supervivencia[message.guild.id]>=9) vidaenemigo = vidaenemigo+1700, golpeenemigo = golpeenemigo+580, villano4++;
+                  if(state.ronda_supervivencia[message.guild.id]>=12) vidaenemigo = vidaenemigo+2300, golpeenemigo = golpeenemigo+850, villano5++;
+                  if(state.ronda_supervivencia[message.guild.id]>=15) vidaenemigo = vidaenemigo+3000, golpeenemigo = golpeenemigo+1300, villano6++;
+                  if(state.ronda_supervivencia[message.guild.id]>=18) vidaenemigo = vidaenemigo+6000, golpeenemigo = golpeenemigo+1800, villano7++;
+                  if(state.ronda_supervivencia[message.guild.id]>=21) vidaenemigo = vidaenemigo+10000, golpeenemigo = golpeenemigo+2000, villano8++;
+                  if(state.ronda_supervivencia[message.guild.id]>=24) vidaenemigo = vidaenemigo+15000, golpeenemigo = golpeenemigo+2800, villano9++;
+                  if(state.ronda_supervivencia[message.guild.id]>=27) vidaenemigo = vidaenemigo+30000, golpeenemigo = golpeenemigo+4000, villano10++;
         
                   vidaenemigoT = vidaenemigo
                   do{
@@ -115,7 +116,7 @@ module.exports = {
                     if(vidaenemigoT<=0){
                       let servericon = message.guild.iconURL({ dynamic: true });
                       let embed = new Discord.EmbedBuilder()
-                        .setDescription(`**:white_check_mark: SUPERVIVENCIA (RONDA ${ronda_supervivencia[message.guild.id]}) :crossed_swords:**`)
+                        .setDescription(`**:white_check_mark: SUPERVIVENCIA (RONDA ${state.ronda_supervivencia[message.guild.id]}) :crossed_swords:**`)
                         .setColor(0x61ff8e)
                         .setThumbnail(servericon)
                         .addFields(
@@ -206,7 +207,7 @@ module.exports = {
                             },
                         )
                       await message.channel.send({ embeds: [embed]})
-                      ronda_supervivencia[message.guild.id] = ronda_supervivencia[message.guild.id]+1;
+                      state.ronda_supervivencia[message.guild.id] = state.ronda_supervivencia[message.guild.id]+1;
                       db_discordhunter.run(`UPDATE supervivencia SET vida = ${vidaaliado}, escudo = ${escudoaliado} WHERE id = '${message.guild.id}'`, function(err) {
                         if(err) return console.log(err.message + ` ${message.content} ERROR #5 supervivencia de DH`)
                         setTimeout(async function() { message.channel.send(`**:small_red_triangle_down: INICIANDO SIGUIENTE RONDA ...**`) }, 1500);
@@ -217,10 +218,10 @@ module.exports = {
                         escudoaliado = 0
                         vidaaliado = vidaaliado - golpeenemigo;
                         if(vidaaliado<=0){
-                          let ronda_alcanzada = ronda_supervivencia[message.guild.id];
+                          let ronda_alcanzada = state.ronda_supervivencia[message.guild.id];
                           let servericon = message.guild.iconURL({ dynamic: true });
                           let embed = new Discord.EmbedBuilder()
-                            .setDescription(`**:no_entry: SUPERVIVENCIA (RONDA ${ronda_supervivencia[message.guild.id]}) :crossed_swords:**`)
+                            .setDescription(`**:no_entry: SUPERVIVENCIA (RONDA ${state.ronda_supervivencia[message.guild.id]}) :crossed_swords:**`)
                             .setColor(0xff6161)
                             .setThumbnail(servericon)
                             .addFields(
@@ -311,13 +312,13 @@ module.exports = {
                                 },
                             )
                           await message.channel.send({ embeds: [embed]});
-                          estado_supervivencia[message.guild.id] = 0;
+                          state.estado_supervivencia[message.guild.id] = 0;
                           clearInterval(fase_niveles)
                           setTimeout(async function() {
                             message.channel.send(`**HASTA AQUI VUESTRA SUPERVIVENCIA :skull_crossbones:**\n\n**Vuestra recompensa será añadida.**`)
                             for(var i=1 ; i<=1800 ; i++){
                               if(filas2[`usuario_${i}`] && (filas2[`usuario_${i}`]!=null || filas2[`usuario_${i}`]!=undefined)){
-                                await recompensa_supervivencia(filas2[`usuario_${i}`], ronda_supervivencia[message.guild.id], bonificacion)
+                                await recompensa_supervivencia(filas2[`usuario_${i}`], state.ronda_supervivencia[message.guild.id], bonificacion)
                               }
                             }
                             db_discordhunter.run(`DELETE FROM supervivencia WHERE id = '${message.guild.id}'`, function(err) {
@@ -340,7 +341,7 @@ module.exports = {
                               }
                             })
                             clearInterval(fase_niveles)
-                            estado_supervivencia[message.guild.id] = 0;
+                            state.estado_supervivencia[message.guild.id] = 0;
                             return;
                           }, 1500);
                         }

@@ -1,26 +1,31 @@
 {
   "name": "discord_hunter",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "pm2 start index.js",
-    "restart": "pm2 restart index.js",
-    "stop": "pm2 stop index.js"
+    "dev": "nodemon index.js",
+    "deploy": "node slashcommands.js",
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop DiscordHunter",
+    "restart": "pm2 restart DiscordHunter",
+    "save": "pm2 save"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "ascii-table": "^0.0.9",
     "axios": "^1.6.8",
-    "discord.js": "^14.14.1",
-    "fs": "^0.0.1-security",
+    "discord.js": "^14.26.2",
+    "dotenv": "^16.4.5",
+    "glob": "^10.4.5",
     "node-cron": "^3.0.3",
     "node-fetch": "^3.3.2",
-    "pm2": "^5.3.1",
-    "sharp": "^0.33.4",
+    "sharp": "^0.33.5",
     "sqlite3": "^5.1.7"
   },
-  "description": ""
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "nodemon": "^3.1.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
 }

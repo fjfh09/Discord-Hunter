@@ -1,25 +1,28 @@
-module.exports = {
-    name: "ready",
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+import state from '../../state.js';
+
+sqlite3.verbose();
+const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
+
+export default {
+    name: "clientReady",
     once: true,
     async execute(client) {
-        const Discord = require('discord.js');
-        const sqlite3 = require('sqlite3').verbose();
-        const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
-        let {ronda_ascension, ronda_duelos, ronda_inc_heroico, ronda_incursion, ronda_supervivencia, royale_participantes, recarga_desafio, identificador_batalla_5, identificador_incursion, estado_royale, estado_server_royale, estado_supervivencia, miembro_supervivencia} = require('../../Id,typ.json');
 
-        royale_participantes = {};
-        ronda_incursion = {};
-        identificador_incursion = {};
-        ronda_duelos = {};
-        identificador_batalla_5 = {};
-        ronda_inc_heroico = {};
-        estado_supervivencia = {};
-        ronda_supervivencia = {};
-        miembro_supervivencia = {};
-        ronda_ascension = {};
-        estado_royale = {};
-        estado_server_royale = {};
-        recarga_desafio = {};
+        state.royale_participantes = {};
+        state.ronda_incursion = {};
+        state.identificador_incursion = {};
+        state.ronda_duelos = {};
+        state.identificador_batalla_5 = {};
+        state.ronda_inc_heroico = {};
+        state.estado_supervivencia = {};
+        state.ronda_supervivencia = {};
+        state.miembro_supervivencia = {};
+        state.ronda_ascension = {};
+        state.estado_royale = {};
+        state.estado_server_royale = {};
+        state.recarga_desafio = {};
 
 
         //------------------------------------------------------------------------------------------------------------------

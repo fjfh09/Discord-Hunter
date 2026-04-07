@@ -1,24 +1,24 @@
-const fs = require("fs")
-const Discord = require("discord.js");
-const { REST } = require("@discordjs/rest")
-const { Routes } = require("discord-api-types/v9")
-let { clientId, token } = require("./Id,typ.json")
-const commands = []
-fs.readdirSync("./slashs/").forEach((dir) => {
-    const slashcommandsFiles = fs.readdirSync(`./slashs/${dir}`).filter(file => file.endsWith(".js"));
+import fs from "fs";
+import Discord from "discord.js";
+import { REST, Routes } from "discord.js";
+import { clientId, token } from "./config.js";
+const commands = [];
 
-    for (const file of slashcommandsFiles){
-        const slash = require(`./slashs/${dir}/${file}`);
-        commands.push(slash.data.toJSON());
-    }
-});
+async function createSlash() {
+    try {
+        const dirs = fs.readdirSync("./slashs/");
+        for (const dir of dirs) {
+            const slashcommandsFiles = fs.readdirSync(`./slashs/${dir}`).filter(file => file.endsWith(".js") || file.endsWith(".ts"));
 
-const rest = new REST({ version: "9" }).setToken(token);
+            for (const file of slashcommandsFiles){
+                const module = await import(`./slashs/${dir}/${file}`);
+                const slash = module.default || module;
+                commands.push(slash.data.toJSON());
+            }
+        }
 
-createSlash();
-
-async function createSlash(){
-    try{
+        const rest = new REST({ version: "10" }).setToken(token);
+        
         await rest.put(
             Routes.applicationCommands(clientId), {
                 body: commands
@@ -29,3 +29,5 @@ async function createSlash(){
         console.error(e);
     }
 }
+
+createSlash();

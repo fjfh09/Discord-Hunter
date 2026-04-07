@@ -1,8 +1,8 @@
-const Discord = require('discord.js');
-const { ButtonStyle } = require('discord.js');
-const sharp = require('sharp');
+import Discord from 'discord.js';
+import { ButtonStyle } from 'discord.js';
+import sharp from 'sharp';
 
-module.exports = {
+export default {
     name: "bot",
     alias: [],
 

@@ -1,9 +1,10 @@
-const Discord = require('discord.js');
-let { prefix } = require("../../Id,typ.json");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import { prefix } from '../../config.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-module.exports = {
+export default {
     name: "messageCreate",
     once: false,
     async execute(client, message) {

@@ -1,7 +1,7 @@
-const { SlashCommandBuilder } = require("@discordjs/builders")
-const Discord = require("discord.js")
+import { SlashCommandBuilder } from '@discordjs/builders';
+import Discord from 'discord.js';
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
     .setName("ping")
     .setDescription("Te doy mi ping"),

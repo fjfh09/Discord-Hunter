@@ -1,11 +1,12 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
-const { ButtonStyle } = require('discord.js');
+import { ButtonStyle } from 'discord.js';
 
-const nombres_armas_dh = require("../../archivos/Documentos/Discord Hunter/armas/armas.json")
+import nombres_armas_dh from '../../archivos/Documentos/Discord Hunter/armas/armas.json' with { type: 'json' };
 
-module.exports = {
+export default {
     name: "dh.estado",
     alias: ["dh.estado"],
 

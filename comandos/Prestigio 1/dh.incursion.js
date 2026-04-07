@@ -1,36 +1,37 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
 
-const monstruos_nivel_1 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_1.json")
-const monstruos_nivel_2 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_2.json")
-const monstruos_nivel_3 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_3.json")
-const monstruos_nivel_4 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_4.json")
-const monstruos_nivel_5 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_5.json")
-const monstruos_nivel_6 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_6.json")
-const monstruos_nivel_7 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_7.json")
-const monstruos_nivel_8 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_8.json")
-const monstruos_nivel_9 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_9.json")
-const monstruos_nivel_10 = require("../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_10.json")
+import monstruos_nivel_1 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_1.json' with { type: 'json' };
+import monstruos_nivel_2 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_2.json' with { type: 'json' };
+import monstruos_nivel_3 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_3.json' with { type: 'json' };
+import monstruos_nivel_4 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_4.json' with { type: 'json' };
+import monstruos_nivel_5 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_5.json' with { type: 'json' };
+import monstruos_nivel_6 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_6.json' with { type: 'json' };
+import monstruos_nivel_7 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_7.json' with { type: 'json' };
+import monstruos_nivel_8 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_8.json' with { type: 'json' };
+import monstruos_nivel_9 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_9.json' with { type: 'json' };
+import monstruos_nivel_10 from '../../archivos/Documentos/Discord Hunter/nombres/monstruos_nivel_10.json' with { type: 'json' };
 
-const imagenes_nivel_1 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_1.json")
-const imagenes_nivel_2 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_2.json")
-const imagenes_nivel_3 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_3.json")
-const imagenes_nivel_4 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_4.json")
-const imagenes_nivel_5 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_5.json")
-const imagenes_nivel_6 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_6.json")
-const imagenes_nivel_7 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_7.json")
-const imagenes_nivel_8 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_8.json")
-const imagenes_nivel_9 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_9.json")
-const imagenes_nivel_10 = require("../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_10.json")
+import imagenes_nivel_1 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_1.json' with { type: 'json' };
+import imagenes_nivel_2 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_2.json' with { type: 'json' };
+import imagenes_nivel_3 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_3.json' with { type: 'json' };
+import imagenes_nivel_4 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_4.json' with { type: 'json' };
+import imagenes_nivel_5 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_5.json' with { type: 'json' };
+import imagenes_nivel_6 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_6.json' with { type: 'json' };
+import imagenes_nivel_7 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_7.json' with { type: 'json' };
+import imagenes_nivel_8 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_8.json' with { type: 'json' };
+import imagenes_nivel_9 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_9.json' with { type: 'json' };
+import imagenes_nivel_10 from '../../archivos/Documentos/Discord Hunter/imagenes/imagenes_nivel_10.json' with { type: 'json' };
 
-const regiones_niveles_dh = require("../../archivos/Documentos/Discord Hunter/regiones/niveles1-10.json")
+import regiones_niveles_dh from '../../archivos/Documentos/Discord Hunter/regiones/niveles1-10.json' with { type: 'json' };
 
-const nombres_armas_dh = require("../../archivos/Documentos/Discord Hunter/armas/armas.json")
+import nombres_armas_dh from '../../archivos/Documentos/Discord Hunter/armas/armas.json' with { type: 'json' };
 
-let { servidor_soporte, dh_plus, ronda_incursion, identificador_incursion, ronda_inc_heroico } = require("../../Id,typ.json")
+import { servidor_soporte, dh_plus } from '../../config.js'; import state from '../../state.js';
 
-module.exports = {
+export default {
     name: "dh.incursion",
     alias: ["dh.incursion"],
 
@@ -59,8 +60,8 @@ module.exports = {
                 db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 1 WHERE id = '${message.author.id}'`, function(err) {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #4 incursion de 3 de DH`)
                 })
-                ronda_incursion[message.author.id] = 0;
-                identificador_incursion[message.author.id] = i;
+                state.ronda_incursion[message.author.id] = 0;
+                state.identificador_incursion[message.author.id] = i;
                 message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:rosette: INCURSION CREADA POR ${message.author}.\n\nTus dos compañeros deberan unirse en menos de 1 minuto usando el comando: **!+dh.inc ${i}**`)]})
               })
               break;
@@ -72,8 +73,8 @@ module.exports = {
                 db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 1 WHERE id = '${message.author.id}'`, function(err) {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #6 incursion de 3 de DH`)
                 })
-                ronda_incursion[message.author.id] = 0;
-                identificador_incursion[message.author.id] = i;
+                state.ronda_incursion[message.author.id] = 0;
+                state.identificador_incursion[message.author.id] = i;
                 message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:rosette: INCURSION CREADA POR ${message.author}.\n\nTus dos compañeros deberan unirse en menos de 1 minuto usando el comando: **!+dh.inc ${i}**`)]})
               })
               break;
@@ -84,7 +85,7 @@ module.exports = {
       })
 
       setTimeout(async function() {
-        db_discordhunter.get(`SELECT * FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, (err, filas2) => {
+        db_discordhunter.get(`SELECT * FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, (err, filas2) => {
           if(err) return console.log(err.message + ` ${message.content} ERROR #7 incursion de 3 de DH`)
           let jugador_1 = filas2.jugador1;
           let jugador_2 = filas2.jugador2;
@@ -100,7 +101,7 @@ module.exports = {
             db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 0 WHERE id = '${jugador_3}'`, function(err) {
               if(err) return console.log(err.message + ` ${message.content} ERROR #8 incursion de 3 de DH`)
             })
-            db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, function(err) {
+            db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, function(err) {
               if(err) return console.log(err.message + ` ${message.content} ERROR #30 incursion de 3 de DH`)
             })
             return;
@@ -198,19 +199,19 @@ module.exports = {
             let enemigo;
             let imagen;
             let vida_enemigo;
-            let lugar = `${regiones_niveles_dh[ronda_incursion[message.author.id]-1]}`;
+            let lugar = `${regiones_niveles_dh[state.ronda_incursion[message.author.id]-1]}`;
             let random;
 
-            if(ronda_incursion[message.author.id]===0) random = await Math.round(Math.random()*(monstruos_nivel_1.length-1)), enemigo = `${monstruos_nivel_1[random]}`, imagen = `${imagenes_nivel_1[random]}`, vida_enemigo = 500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===1) random = await Math.round(Math.random()*(monstruos_nivel_2.length-1)), enemigo = `${monstruos_nivel_2[random]}`, imagen = `${imagenes_nivel_2[random]}`, vida_enemigo = 3000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===2) random = await Math.round(Math.random()*(monstruos_nivel_3.length-1)), enemigo = `${monstruos_nivel_3[random]}`, imagen = `${imagenes_nivel_3[random]}`, vida_enemigo = 6500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===3) random = await Math.round(Math.random()*(monstruos_nivel_4.length-1)), enemigo = `${monstruos_nivel_4[random]}`, imagen = `${imagenes_nivel_4[random]}`, vida_enemigo = 10500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===4) random = await Math.round(Math.random()*(monstruos_nivel_5.length-1)), enemigo = `${monstruos_nivel_5[random]}`, imagen = `${imagenes_nivel_5[random]}`, vida_enemigo = 13000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===5) random = await Math.round(Math.random()*(monstruos_nivel_6.length-1)), enemigo = `${monstruos_nivel_6[random]}`, imagen = `${imagenes_nivel_6[random]}`, vida_enemigo = 17500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===6) random = await Math.round(Math.random()*(monstruos_nivel_7.length-1)), enemigo = `${monstruos_nivel_7[random]}`, imagen = `${imagenes_nivel_7[random]}`, vida_enemigo = 21000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===7) random = await Math.round(Math.random()*(monstruos_nivel_8.length-1)), enemigo = `${monstruos_nivel_8[random]}`, imagen = `${imagenes_nivel_8[random]}`, vida_enemigo = 25000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===8) random = await Math.round(Math.random()*(monstruos_nivel_9.length-1)), enemigo = `${monstruos_nivel_9[random]}`, imagen = `${imagenes_nivel_9[random]}`, vida_enemigo = 30000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-            if(ronda_incursion[message.author.id]===9) random = await Math.round(Math.random()*(monstruos_nivel_10.length-1)), enemigo = `${monstruos_nivel_10[random]}`, imagen = `${imagenes_nivel_10[random]}`, vida_enemigo = 35000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===0) random = await Math.round(Math.random()*(monstruos_nivel_1.length-1)), enemigo = `${monstruos_nivel_1[random]}`, imagen = `${imagenes_nivel_1[random]}`, vida_enemigo = 500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===1) random = await Math.round(Math.random()*(monstruos_nivel_2.length-1)), enemigo = `${monstruos_nivel_2[random]}`, imagen = `${imagenes_nivel_2[random]}`, vida_enemigo = 3000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===2) random = await Math.round(Math.random()*(monstruos_nivel_3.length-1)), enemigo = `${monstruos_nivel_3[random]}`, imagen = `${imagenes_nivel_3[random]}`, vida_enemigo = 6500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===3) random = await Math.round(Math.random()*(monstruos_nivel_4.length-1)), enemigo = `${monstruos_nivel_4[random]}`, imagen = `${imagenes_nivel_4[random]}`, vida_enemigo = 10500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===4) random = await Math.round(Math.random()*(monstruos_nivel_5.length-1)), enemigo = `${monstruos_nivel_5[random]}`, imagen = `${imagenes_nivel_5[random]}`, vida_enemigo = 13000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===5) random = await Math.round(Math.random()*(monstruos_nivel_6.length-1)), enemigo = `${monstruos_nivel_6[random]}`, imagen = `${imagenes_nivel_6[random]}`, vida_enemigo = 17500*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===6) random = await Math.round(Math.random()*(monstruos_nivel_7.length-1)), enemigo = `${monstruos_nivel_7[random]}`, imagen = `${imagenes_nivel_7[random]}`, vida_enemigo = 21000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===7) random = await Math.round(Math.random()*(monstruos_nivel_8.length-1)), enemigo = `${monstruos_nivel_8[random]}`, imagen = `${imagenes_nivel_8[random]}`, vida_enemigo = 25000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===8) random = await Math.round(Math.random()*(monstruos_nivel_9.length-1)), enemigo = `${monstruos_nivel_9[random]}`, imagen = `${imagenes_nivel_9[random]}`, vida_enemigo = 30000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+            if(state.ronda_incursion[message.author.id]===9) random = await Math.round(Math.random()*(monstruos_nivel_10.length-1)), enemigo = `${monstruos_nivel_10[random]}`, imagen = `${imagenes_nivel_10[random]}`, vida_enemigo = 35000*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
 
             db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas4) => {
               if(err) return console.log(err.message + ` ${message.content} ERROR #12 incursion de 3 de DH`)
@@ -335,16 +336,16 @@ module.exports = {
                 if(arma_3===24) golpe_3 = Math.round(Math.random()*(40000-30000))+30000;
                 if(arma_3===25) golpe_3 = Math.round(Math.random()*(50000-45000))+45000;
 
-                if(ronda_incursion[message.author.id]===0) golpeenemigo = (Math.round(Math.random()*(200-100))+100)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===1) golpeenemigo = (Math.round(Math.random()*(400-200))+200)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===2) golpeenemigo = (Math.round(Math.random()*(600-400))+400)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===3) golpeenemigo = (Math.round(Math.random()*(800-600))+600)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===4) golpeenemigo = (Math.round(Math.random()*(1000-800))+800)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===5) golpeenemigo = (Math.round(Math.random()*(1200-1000))+1000)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===6) golpeenemigo = (Math.round(Math.random()*(1400-1200))+1200)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===7) golpeenemigo = (Math.round(Math.random()*(1600-1400))+1400)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===8) golpeenemigo = (Math.round(Math.random()*(1800-1600))+1600)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
-                if(ronda_incursion[message.author.id]===9) golpeenemigo = (Math.round(Math.random()*(2000-1800))+1800)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===0) golpeenemigo = (Math.round(Math.random()*(200-100))+100)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===1) golpeenemigo = (Math.round(Math.random()*(400-200))+200)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===2) golpeenemigo = (Math.round(Math.random()*(600-400))+400)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===3) golpeenemigo = (Math.round(Math.random()*(800-600))+600)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===4) golpeenemigo = (Math.round(Math.random()*(1000-800))+800)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===5) golpeenemigo = (Math.round(Math.random()*(1200-1000))+1000)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===6) golpeenemigo = (Math.round(Math.random()*(1400-1200))+1200)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===7) golpeenemigo = (Math.round(Math.random()*(1600-1400))+1400)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===8) golpeenemigo = (Math.round(Math.random()*(1800-1600))+1600)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
+                if(state.ronda_incursion[message.author.id]===9) golpeenemigo = (Math.round(Math.random()*(2000-1800))+1800)*(Math.pow((prestigio_1+prestigio_2+prestigio_3)/3, 2));
 
                 if(vida_1>0) vida_enemigo = vida_enemigo-golpe_1
                 if(vida_2>0) vida_enemigo = vida_enemigo-golpe_2
@@ -384,13 +385,13 @@ module.exports = {
 
               if(vida_enemigo<=0){
                 let exploracioninfo = new Discord.EmbedBuilder()
-                  .setDescription(`**:white_check_mark: INCURSION (ENEMIGO NIVEL ${ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
+                  .setDescription(`**:white_check_mark: INCURSION (ENEMIGO NIVEL ${state.ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
                   .setColor(0x61ff8e)
                   .setThumbnail(`https://cdn.discordapp.com/attachments/523268901719769088/684702708304969744/logo_bueno_bueno_dh.png`)
                   .addFields(
                     {
                       name: "**Region explorada:** ",
-                      value: `${regiones_niveles_dh[ronda_incursion[message.author.id]]}`,
+                      value: `${regiones_niveles_dh[state.ronda_incursion[message.author.id]]}`,
                       inline: true
                     },
                     {
@@ -400,7 +401,7 @@ module.exports = {
                     },
                     {
                       name: "**Nivel enemigo:** ",
-                      value: `${ronda_incursion[message.author.id]+1}`,
+                      value: `${state.ronda_incursion[message.author.id]+1}`,
                       inline: true
                     },
                     {
@@ -476,8 +477,8 @@ module.exports = {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #2 asalto de DH`)
                 })
                 setTimeout(async function() {
-                  if(ronda_incursion[message.author.id]<10) message.channel.send(`**:wc: TIEMPO DE DESCANSO :cyclone:\n\nTENEIS 15 SEGUNDOS PARA REPONER VUESTRA**`)
-                  if(ronda_incursion[message.author.id]===10)
+                  if(state.ronda_incursion[message.author.id]<10) message.channel.send(`**:wc: TIEMPO DE DESCANSO :cyclone:\n\nTENEIS 15 SEGUNDOS PARA REPONER VUESTRA**`)
+                  if(state.ronda_incursion[message.author.id]===10)
                   {
                     message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`**:confetti_ball: :confetti_ball: HABEIS COMPLETADO LA INCURSIÓN AL COMPLETO :confetti_ball: :confetti_ball:**\n\n Por ello, ahora en vuestras estadísticas aparecerá una copa **dorada** como muestra de vuestra hazaña (y una recompensa en experiencia y coins)\n\n:tada: **FELICIDADES** `)]})
 
@@ -502,7 +503,7 @@ module.exports = {
                       })
                     })
 
-                    db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, function(err) {
+                    db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, function(err) {
                       if(err) return console.log(err.message + ` ${message.content} ERROR #21 incursion de 3 de DH`)
                       return clearInterval(fase_niveles)
                     })
@@ -511,13 +512,13 @@ module.exports = {
               }
               else{
                 let exploracioninfo = new Discord.EmbedBuilder()
-                  .setDescription(`**:no_entry: INCURSION (ENEMIGO NIVEL ${ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
+                  .setDescription(`**:no_entry: INCURSION (ENEMIGO NIVEL ${state.ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
                   .setColor(0xff6161)
                   .setThumbnail(`https://cdn.discordapp.com/attachments/523268901719769088/684702708304969744/logo_bueno_bueno_dh.png`)
                   .addFields(
                     {
                       name: "**Region explorada:** ",
-                      value: `${regiones_niveles_dh[ronda_incursion[message.author.id]]}`,
+                      value: `${regiones_niveles_dh[state.ronda_incursion[message.author.id]]}`,
                       inline: true
                     },
                     {
@@ -527,7 +528,7 @@ module.exports = {
                     },
                     {
                       name: "**Nivel enemigo:** ",
-                      value: `${ronda_incursion[message.author.id]+1}`,
+                      value: `${state.ronda_incursion[message.author.id]+1}`,
                       inline: true
                     },
                     {
@@ -603,7 +604,7 @@ module.exports = {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #2 asalto de DH`)
                 })
                 setTimeout(async function() {
-                  if(ronda_incursion[message.author.id]<7)
+                  if(state.ronda_incursion[message.author.id]<7)
                   {
                     db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 0 WHERE id = '${jugador_1}'`, function(err) {
                       if(err) return console.log(err.message + ` ${message.content} ERROR #22 incursion de 3 de DH`)
@@ -614,14 +615,14 @@ module.exports = {
                     db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 0 WHERE id = '${jugador_3}'`, function(err) {
                       if(err) return console.log(err.message + ` ${message.content} ERROR #24 incursion de 3 de DH`)
                     })
-                    db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, function(err) {
+                    db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, function(err) {
                       if(err) return console.log(err.message + ` ${message.content} ERROR #25 incursion de 3 de DH`)
                       clearInterval(fase_niveles)
                     })
                     message.channel.send(`**MEJOR SUERTE LA PROXIMA VEZ :pensive:**`)
                     return clearInterval(fase_niveles)
                   }
-                  if(ronda_incursion[message.author.id]===7 || ronda_incursion[message.author.id]===8)
+                  if(state.ronda_incursion[message.author.id]===7 || state.ronda_incursion[message.author.id]===8)
                   {
                     message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:face_with_raised_eyebrow: **HABEIS LLEGADO LEJOS, POR LO QUE, AUN HABIENDO PERDIDO, SE OS CONCEDE LA MEDALLA DE BRONCE, Y UNA PEQUEÑA RECOMPENSA. MIRADLO EN VUESTRO ESTADO** :scroll:`)]})
 
@@ -663,13 +664,13 @@ module.exports = {
                         }
                       })
 
-                      db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, function(err) {
+                      db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, function(err) {
                         if(err) return console.log(err.message + ` ${message.content} ERROR #34 incursion de 3 de DH`)
                         return clearInterval(fase_niveles)
                       })
                     })
                   }
-                  if(ronda_incursion[message.author.id]===9 || ronda_incursion[message.author.id]===10)
+                  if(state.ronda_incursion[message.author.id]===9 || state.ronda_incursion[message.author.id]===10)
                   {
                     message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:face_with_raised_eyebrow: **HABEIS LLEGADO MUY LEJOS, POR LO QUE, AUN HABIENDO PERDIDO, SE OS CONCEDE LA MEDALLA DE PLATA, Y UNA RECOMPENSA CUANTIOSA. MIRADLO EN VUESTRO ESTADO** :scroll:`)]})
 
@@ -711,7 +712,7 @@ module.exports = {
                         }
                       })
 
-                      db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${identificador_incursion[message.author.id]}`, function(err) {
+                      db_discordhunter.run(`DELETE FROM incursiones WHERE numero = ${state.identificador_incursion[message.author.id]}`, function(err) {
                         if(err) return console.log(err.message + ` ${message.content} ERROR #44 incursion de 3 de DH`)
                         return clearInterval(fase_niveles)
                       })
@@ -719,7 +720,7 @@ module.exports = {
                   }
                 }, 1500);
               }
-              ronda_incursion[message.author.id] += 1;
+              state.ronda_incursion[message.author.id] += 1;
               db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas4) => {
                 if(err) return console.log(err.message + ` ${message.content} ERROR #45 incursion de 3 de DH`)
                 coins_1 = filas4.coins;
@@ -784,7 +785,7 @@ module.exports = {
       let arma_1;
       let prestigio_1;
       let recon_1;
-      ronda_incursion[message.author.id] = 0;
+      state.ronda_incursion[message.author.id] = 0;
       // ----------------------------------------------------------------------------------------------
       db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas4) => {
         if(err) return console.log(err.message + ` ${message.content} ERROR #9 de incursiones de 1 de DH`)
@@ -811,19 +812,19 @@ module.exports = {
         let enemigo;
         let imagen;
         let vida_enemigo;
-        let lugar = `${regiones_niveles_dh[ronda_incursion[message.author.id]-1]}`;
+        let lugar = `${regiones_niveles_dh[state.ronda_incursion[message.author.id]-1]}`;
         let random;
 
-        if(ronda_incursion[message.author.id]===0) random = await Math.round(Math.random()*(monstruos_nivel_1.length-1)), enemigo = `${monstruos_nivel_1[random]}`, imagen = `${imagenes_nivel_1[random]}`, vida_enemigo = 500*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===1) random = await Math.round(Math.random()*(monstruos_nivel_2.length-1)), enemigo = `${monstruos_nivel_2[random]}`, imagen = `${imagenes_nivel_2[random]}`, vida_enemigo = 3000*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===2) random = await Math.round(Math.random()*(monstruos_nivel_3.length-1)), enemigo = `${monstruos_nivel_3[random]}`, imagen = `${imagenes_nivel_3[random]}`, vida_enemigo = 6500*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===3) random = await Math.round(Math.random()*(monstruos_nivel_4.length-1)), enemigo = `${monstruos_nivel_4[random]}`, imagen = `${imagenes_nivel_4[random]}`, vida_enemigo = 10500*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===4) random = await Math.round(Math.random()*(monstruos_nivel_5.length-1)), enemigo = `${monstruos_nivel_5[random]}`, imagen = `${imagenes_nivel_5[random]}`, vida_enemigo = 13000*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===5) random = await Math.round(Math.random()*(monstruos_nivel_6.length-1)), enemigo = `${monstruos_nivel_6[random]}`, imagen = `${imagenes_nivel_6[random]}`, vida_enemigo = 17500*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===6) random = await Math.round(Math.random()*(monstruos_nivel_7.length-1)), enemigo = `${monstruos_nivel_7[random]}`, imagen = `${imagenes_nivel_7[random]}`, vida_enemigo = 21000*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===7) random = await Math.round(Math.random()*(monstruos_nivel_8.length-1)), enemigo = `${monstruos_nivel_8[random]}`, imagen = `${imagenes_nivel_8[random]}`, vida_enemigo = 25000*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===8) random = await Math.round(Math.random()*(monstruos_nivel_9.length-1)), enemigo = `${monstruos_nivel_9[random]}`, imagen = `${imagenes_nivel_9[random]}`, vida_enemigo = 30000*(Math.pow(prestigio_1, 2));
-        if(ronda_incursion[message.author.id]===9) random = await Math.round(Math.random()*(monstruos_nivel_10.length-1)), enemigo = `${monstruos_nivel_10[random]}`, imagen = `${imagenes_nivel_10[random]}`, vida_enemigo = 35000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===0) random = await Math.round(Math.random()*(monstruos_nivel_1.length-1)), enemigo = `${monstruos_nivel_1[random]}`, imagen = `${imagenes_nivel_1[random]}`, vida_enemigo = 500*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===1) random = await Math.round(Math.random()*(monstruos_nivel_2.length-1)), enemigo = `${monstruos_nivel_2[random]}`, imagen = `${imagenes_nivel_2[random]}`, vida_enemigo = 3000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===2) random = await Math.round(Math.random()*(monstruos_nivel_3.length-1)), enemigo = `${monstruos_nivel_3[random]}`, imagen = `${imagenes_nivel_3[random]}`, vida_enemigo = 6500*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===3) random = await Math.round(Math.random()*(monstruos_nivel_4.length-1)), enemigo = `${monstruos_nivel_4[random]}`, imagen = `${imagenes_nivel_4[random]}`, vida_enemigo = 10500*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===4) random = await Math.round(Math.random()*(monstruos_nivel_5.length-1)), enemigo = `${monstruos_nivel_5[random]}`, imagen = `${imagenes_nivel_5[random]}`, vida_enemigo = 13000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===5) random = await Math.round(Math.random()*(monstruos_nivel_6.length-1)), enemigo = `${monstruos_nivel_6[random]}`, imagen = `${imagenes_nivel_6[random]}`, vida_enemigo = 17500*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===6) random = await Math.round(Math.random()*(monstruos_nivel_7.length-1)), enemigo = `${monstruos_nivel_7[random]}`, imagen = `${imagenes_nivel_7[random]}`, vida_enemigo = 21000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===7) random = await Math.round(Math.random()*(monstruos_nivel_8.length-1)), enemigo = `${monstruos_nivel_8[random]}`, imagen = `${imagenes_nivel_8[random]}`, vida_enemigo = 25000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===8) random = await Math.round(Math.random()*(monstruos_nivel_9.length-1)), enemigo = `${monstruos_nivel_9[random]}`, imagen = `${imagenes_nivel_9[random]}`, vida_enemigo = 30000*(Math.pow(prestigio_1, 2));
+        if(state.ronda_incursion[message.author.id]===9) random = await Math.round(Math.random()*(monstruos_nivel_10.length-1)), enemigo = `${monstruos_nivel_10[random]}`, imagen = `${imagenes_nivel_10[random]}`, vida_enemigo = 35000*(Math.pow(prestigio_1, 2));
 
         db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas4) => {
           if(err) return console.log(err.message + ` ${message.content} ERROR #12 de incursiones de 1 de DH`)
@@ -870,16 +871,16 @@ module.exports = {
             if(arma_1===24) golpe_1 = Math.round(Math.random()*(40000-30000))+30000;
             if(arma_1===25) golpe_1 = Math.round(Math.random()*(50000-45000))+45000;
 
-            if(ronda_incursion[message.author.id]===0) golpeenemigo = (Math.round(Math.random()*(200-100))+100)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===1) golpeenemigo = (Math.round(Math.random()*(400-200))+200)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===2) golpeenemigo = (Math.round(Math.random()*(600-400))+400)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===3) golpeenemigo = (Math.round(Math.random()*(800-600))+600)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===4) golpeenemigo = (Math.round(Math.random()*(1000-800))+800)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===5) golpeenemigo = (Math.round(Math.random()*(1200-1000))+1000)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===6) golpeenemigo = (Math.round(Math.random()*(1400-1200))+1200)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===7) golpeenemigo = (Math.round(Math.random()*(1600-1400))+1400)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===8) golpeenemigo = (Math.round(Math.random()*(1800-1600))+1600)*(Math.pow(prestigio_1, 2));
-            if(ronda_incursion[message.author.id]===9) golpeenemigo = (Math.round(Math.random()*(2000-1800))+1800)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===0) golpeenemigo = (Math.round(Math.random()*(200-100))+100)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===1) golpeenemigo = (Math.round(Math.random()*(400-200))+200)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===2) golpeenemigo = (Math.round(Math.random()*(600-400))+400)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===3) golpeenemigo = (Math.round(Math.random()*(800-600))+600)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===4) golpeenemigo = (Math.round(Math.random()*(1000-800))+800)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===5) golpeenemigo = (Math.round(Math.random()*(1200-1000))+1000)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===6) golpeenemigo = (Math.round(Math.random()*(1400-1200))+1200)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===7) golpeenemigo = (Math.round(Math.random()*(1600-1400))+1400)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===8) golpeenemigo = (Math.round(Math.random()*(1800-1600))+1600)*(Math.pow(prestigio_1, 2));
+            if(state.ronda_incursion[message.author.id]===9) golpeenemigo = (Math.round(Math.random()*(2000-1800))+1800)*(Math.pow(prestigio_1, 2));
 
             if(vida_1>0) vida_enemigo = vida_enemigo-golpe_1
 
@@ -901,13 +902,13 @@ module.exports = {
           while(vida_1>0 && vida_enemigo>0);
           if(vida_enemigo<=0){
             let exploracioninfo = new Discord.EmbedBuilder()
-              .setDescription(`**:white_check_mark: INCURSION HEROICA (ENEMIGO NIVEL ${ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
+              .setDescription(`**:white_check_mark: INCURSION HEROICA (ENEMIGO NIVEL ${state.ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
               .setColor(0x61ff8e)
               .setThumbnail(`https://cdn.discordapp.com/attachments/523268901719769088/684702708304969744/logo_bueno_bueno_dh.png`)
               .addFields(
                 {
                   name: "**Region explorada:** ",
-                  value: `${regiones_niveles_dh[ronda_incursion[message.author.id]]}`,
+                  value: `${regiones_niveles_dh[state.ronda_incursion[message.author.id]]}`,
                   inline: true
                 },
                 {
@@ -917,7 +918,7 @@ module.exports = {
                 },
                 {
                   name: "**Nivel enemigo:** ",
-                  value: `${ronda_incursion[message.author.id]+1}`,
+                  value: `${state.ronda_incursion[message.author.id]+1}`,
                   inline: true
                 },
                 {
@@ -947,8 +948,8 @@ module.exports = {
               if(err) return console.log(err.message + ` ${message.content} ERROR #2 asalto de DH`)
             })
             setTimeout(async function() {
-              if(ronda_incursion[message.author.id]<10) message.channel.send(`**:wc: TIEMPO DE DESCANSO :cyclone:\n\nTIENES 15 SEGUNDOS PARA REPONER TU SALUD**`)
-              if(ronda_incursion[message.author.id]===10){
+              if(state.ronda_incursion[message.author.id]<10) message.channel.send(`**:wc: TIEMPO DE DESCANSO :cyclone:\n\nTIENES 15 SEGUNDOS PARA REPONER TU SALUD**`)
+              if(state.ronda_incursion[message.author.id]===10){
                 message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`**:confetti_ball: :confetti_ball: HAS COMPLETADO LA INCURSIÓN HEROICA AL COMPLETO :confetti_ball: :confetti_ball:**\n\n Por ello, ahora en tus estadísticas aparecerá una copa **dorada** como muestra de tu hazaña (y una recompensa en experiencia y coins)\n\n:tada: **FELICIDADES** `)]})
                 db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas6) => {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #15 de incursiones de 1 de DH`)
@@ -962,13 +963,13 @@ module.exports = {
           }
           else{
             let exploracioninfo = new Discord.EmbedBuilder()
-              .setDescription(`**:no_entry: INCURSION HEROICA (ENEMIGO NIVEL ${ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
+              .setDescription(`**:no_entry: INCURSION HEROICA (ENEMIGO NIVEL ${state.ronda_incursion[message.author.id]+1}) :crossed_swords:**`)
               .setColor(0xff6161)
               .setThumbnail(`https://cdn.discordapp.com/attachments/523268901719769088/684702708304969744/logo_bueno_bueno_dh.png`)
               .addFields(
                 {
                   name: "**Region explorada:** ",
-                  value: `${regiones_niveles_dh[ronda_incursion[message.author.id]]}`,
+                  value: `${regiones_niveles_dh[state.ronda_incursion[message.author.id]]}`,
                   inline: true
                 },
                 {
@@ -978,7 +979,7 @@ module.exports = {
                 },
                 {
                   name: "**Nivel enemigo:** ",
-                  value: `${ronda_incursion[message.author.id]+1}`,
+                  value: `${state.ronda_incursion[message.author.id]+1}`,
                   inline: true
                 },
                 {
@@ -1008,14 +1009,14 @@ module.exports = {
               if(err) return console.log(err.message + ` ${message.content} ERROR #2 asalto de DH`)
             })
             setTimeout(async function() {
-              if(ronda_incursion[message.author.id]<7){
+              if(state.ronda_incursion[message.author.id]<7){
                 db_discordhunter.run(`UPDATE usuarios SET estado_incursion = 0 WHERE id = '${jugador_1}'`, function(err) {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #18 de incursiones de 1 de DH`)
                 })
                 message.channel.send(`**MEJOR SUERTE LA PROXIMA VEZ :pensive:**`)
                 return clearInterval(fase_niveles)
               }
-              if(ronda_incursion[message.author.id]===7 || ronda_incursion[message.author.id]===8){
+              if(state.ronda_incursion[message.author.id]===7 || state.ronda_incursion[message.author.id]===8){
                 message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:face_with_raised_eyebrow: **HAS LLEGADO LEJOS, POR LO QUE, AUN HABIENDO PERDIDO, SE TE CONCEDE LA MEDALLA DE BRONCE, Y UNA PEQUEÑA RECOMPENSA. MIRALO EN TU ESTADO** :scroll:`)]})
                 db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas6) => {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #20 de incursiones de 1 de DH`)
@@ -1031,7 +1032,7 @@ module.exports = {
                 })
                 return clearInterval(fase_niveles)
               }
-              if(ronda_incursion[message.author.id]===9 || ronda_incursion[message.author.id]===10){
+              if(state.ronda_incursion[message.author.id]===9 || state.ronda_incursion[message.author.id]===10){
                 message.channel.send({ embeds: [new Discord.EmbedBuilder().setDescription(`:face_with_raised_eyebrow: **HAS LLEGADO MUY LEJOS, POR LO QUE, AUN HABIENDO PERDIDO, SE TE CONCEDE LA MEDALLA DE PLATA, Y UNA RECOMPENSA CUANTIOSA. MIRALO EN TU ESTADO** :scroll:`)]})
                 db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas6) => {
                   if(err) return console.log(err.message + ` ${message.content} ERROR #24 de incursiones de 1 de DH`)
@@ -1049,7 +1050,7 @@ module.exports = {
               }
             }, 1500);
           }
-          ronda_incursion[message.author.id] += 1;
+          state.ronda_incursion[message.author.id] += 1;
           db_discordhunter.get(`SELECT * FROM usuarios WHERE id = '${jugador_1}'`, (err, filas6) => {
             if(err) return console.log(err.message + ` ${message.content} ERROR #28 de incursiones de 1 de DH`)
             coins_1 = filas6.coins;

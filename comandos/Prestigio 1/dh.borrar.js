@@ -1,7 +1,8 @@
-const Discord = require("discord.js");
-const sqlite3 = require('sqlite3').verbose();
+import Discord from 'discord.js';
+import sqlite3 from 'sqlite3';
+sqlite3.verbose();
 const db_discordhunter = new sqlite3.Database("./memoria/db_discordhunter.sqlite");
-const { ButtonStyle } = require('discord.js');
+import { ButtonStyle } from 'discord.js';
 let cooldown = new Set();
 
 
@@ -159,7 +160,7 @@ function server_noti() {
 }
 */
 
-module.exports = {
+export default {
     name: "dh.borrar",
     alias: ["dh.borrar"],
 

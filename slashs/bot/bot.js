@@ -1,10 +1,10 @@
-const { SlashCommandBuilder } = require("@discordjs/builders")
-const Discord = require("discord.js")
-const sharp = require('sharp');
-const { ButtonStyle } = require('discord.js');
-const wait = require('node:timers/promises').setTimeout;
+import { SlashCommandBuilder } from '@discordjs/builders';
+import Discord from 'discord.js';
+import sharp from 'sharp';
+import { ButtonStyle } from 'discord.js';
+import { setTimeout as wait } from 'node:timers/promises';
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
     .setName("bot")
     .setDescription("Mi información"),
